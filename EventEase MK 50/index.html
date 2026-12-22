@@ -3,66 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EventEase — College Events, Clubs &amp; QR Pass Portal | IDT Project</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231a2b45'/%3E%3Cpath d='M12 13h16v3.5H15.8v3.8h10v3.4h-10v4.3H28V31H12V13z' fill='%23e6c070'/%3E%3C/svg%3E" />
+  <title>EventEase — Campus events and QR passes</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <div class="launch-splash" aria-hidden="true">
+    <div class="launch-content">
+      <div class="launch-wordmark">Event<span>Ease.</span></div>
+      <div class="launch-progress"></div>
+    </div>
+  </div>
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#events" class="brand" id="brandHome">
-        <div class="brand-crest" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
-            <rect width="40" height="40" rx="11" fill="#1A2B45" />
-            <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" stroke="#E6C070" stroke-opacity="0.45" stroke-width="1.2" />
-            <path d="M12.5 12.5H27.5V15.8H16.2V18.6H25.2V21.8H16.2V24.7H27.5V28H12.5V12.5Z" fill="#E6C070" />
-            <circle cx="29.5" cy="11.5" r="2.2" fill="#6EE7B7" />
-          </svg>
-        </div>
         <div class="brand-text">
-          <div class="brand-title-row">
-            <span class="brand-name">EventEase</span>
-            <span class="badge-idt">IDT Project</span>
-          </div>
-          <span class="brand-sub">Campus Events &amp; QR Portal</span>
+          <div class="brand-title-row"><span class="brand-name">Event<span>Ease.</span></span></div>
+          <span class="brand-sub">Campus events &amp; QR passes</span>
         </div>
       </a>
 
-      <nav class="nav-tabs" aria-label="Main navigation">
-        <button class="nav-tab active" data-tab="events">
-          <span>Events</span>
-          <span class="tab-count" id="countEvents">0</span>
-        </button>
-        <button class="nav-tab" data-tab="clubs">
-          <span>Clubs</span>
-          <span class="tab-count" id="countClubs">0</span>
-        </button>
-        <button class="nav-tab" data-tab="heads">
-          <span>Event Heads</span>
-        </button>
-        <button class="nav-tab" data-tab="procedures">
-          <span>Procedures</span>
-        </button>
-        <button class="nav-tab" data-tab="seats">
-          <span>Live Seats</span>
-          <span class="tab-count tab-count-emerald" id="countSeatsTab">0</span>
-        </button>
-        <button class="nav-tab" data-tab="tickets">
-          <span>My Tickets</span>
-          <span class="tab-count tab-count-gold" id="countTickets">0</span>
-        </button>
-      </nav>
+      <div class="global-search">
+        <label class="visually-hidden" for="eventSearch">Search campus events</label>
+        <input type="search" id="eventSearch" placeholder="Search events, clubs or venues" autocomplete="off" />
+      </div>
 
       <div class="topbar-actions">
-        <button class="btn btn-outline btn-sm" id="btnOpenSmsSetup" title="Configure Real SMS OTP (Firebase)">
-          <span class="sms-dot" id="smsStatusDot"></span>
-          <span id="smsStatusLabel">SMS Setup</span>
-        </button>
-        <button class="btn btn-outline btn-sm" id="btnOpenDirectory" title="View Registered Mobile & College Emails">
-          <span>Directory</span>
-        </button>
-        <button class="btn btn-outline btn-sm" id="btnOpenScanner" title="Verify Student QR Ticket">
+        <button class="btn btn-outline btn-sm" id="btnOrganizer">Organizer access</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenScanner" data-organizer hidden title="Verify Student QR Ticket">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
             <rect x="7" y="7" width="4" height="4" />
@@ -72,66 +40,66 @@
           </svg>
           <span>Verify QR</span>
         </button>
-        <button class="btn btn-secondary btn-sm" id="btnAddClub">+ Add Club</button>
-        <button class="btn btn-primary btn-sm" id="btnAddEvent">+ Add Event</button>
+        <button class="btn btn-secondary btn-sm" id="btnAddClub" data-organizer hidden>+ Add Club</button>
+        <button class="btn btn-primary btn-sm" id="btnAddEvent" data-organizer hidden>+ Add Event</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <div class="hero-pill">
-          <span class="dot-live"></span>
-          Campus Portal • Innovation &amp; Design Thinking (IDT) Project
+  <div class="workspace-layout">
+    <aside class="workspace-sidebar">
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-tab="events" aria-current="page">
+          <span>Discover</span><span class="tab-count" id="countEvents">0</span>
+        </button>
+        <button class="nav-tab" data-tab="saved">
+          <span class="desktop-label">Saved events</span><span class="mobile-label">Saved</span><span class="tab-count" id="countSaved">0</span>
+        </button>
+        <button class="nav-tab" data-tab="tickets">
+          <span class="desktop-label">My passes</span><span class="mobile-label">Passes</span><span class="tab-count" id="countTickets">0</span>
+        </button>
+        <button class="nav-more" id="mobileMore" type="button" aria-controls="secondaryNav" aria-expanded="false">More</button>
+        <div class="secondary-nav" id="secondaryNav">
+        <div class="nav-divider"></div>
+        <button class="nav-tab" data-tab="clubs">
+          <span>Clubs</span><span class="tab-count" id="countClubs">0</span>
+        </button>
+        <button class="nav-tab" data-tab="seats">
+          <span>Live seats</span><span class="tab-count" id="countSeatsTab">0</span>
+        </button>
+        <button class="nav-tab" data-tab="heads"><span>Coordinators</span></button>
+        <button class="nav-tab" data-tab="procedures"><span>Guides</span></button>
         </div>
-        <h1>College Events, Student Clubs &amp; Verified QR Passes</h1>
-        <p>
-          Explore technical, cultural, and IDT events across campus. Connect with event heads,
-          follow clear participation procedures, track <strong>live seat occupancy &amp; attendee details</strong>,
-          and register securely with <strong>real SMS OTP to your registered 10-digit mobile</strong> &amp; instant <strong>QR E-Tickets</strong>.
-        </p>
-        <div class="hero-cta-row">
-          <button class="btn btn-gold" id="heroExploreBtn">Browse Upcoming Events</button>
-          <button class="btn btn-glass" id="heroLiveSeatsBtn">View Live Seat Stats</button>
-          <button class="btn btn-glass" id="heroAddEventBtn">+ Host / Add Event</button>
-        </div>
-      </div>
+      </nav>
+    </aside>
 
-      <div class="hero-stats-grid" aria-label="Campus statistics">
-        <div class="stat-card">
-          <div class="stat-value" id="statEvents">6</div>
-          <div class="stat-label">Active Events</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statClubs">6</div>
-          <div class="stat-label">Campus Clubs</div>
-        </div>
-        <div class="stat-card stat-card-clickable" id="heroStatSeatsCard" title="Click to view full live seat breakdown">
-          <div class="stat-value" id="statSeatsFilled">0 / 0</div>
-          <div class="stat-label" id="statSeatsPct">Live Seats Filled (0%)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value" id="statTickets">0</div>
-          <div class="stat-label">QR Passes Issued</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Workspace -->
-  <main class="container main-content">
-    <!-- TAB: EVENTS -->
+    <main class="main-content">
     <section id="tab-events" class="tab-panel active">
-      <div class="section-toolbar">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.35-4.35" />
-          </svg>
-          <input type="search" id="eventSearch" placeholder="Search campus events, venues, clubs, or event heads..." />
-        </div>
+      <div class="section-header-row board-heading">
+        <div><h1 id="boardTitle">Discover campus events</h1><p class="muted" id="boardDescription">Find an event, save it for later or reserve your QR pass.</p></div>
+        <span class="connection-status" id="connectionStatus" role="status">Connecting…</span>
+      </div>
+      <div class="discovery-summary" id="homeHero" aria-label="Campus statistics">
+        <div class="summary-item"><strong id="statEvents">—</strong><span>Listed events</span></div>
+        <div class="summary-item"><strong id="statClubs">—</strong><span>Campus clubs</span></div>
+        <button class="summary-item summary-link" id="heroStatSeatsCard" type="button">
+          <strong id="statSeatsFilled">—</strong><span id="statSeatsPct">Seats booked</span>
+        </button>
+        <button class="summary-item summary-link" id="heroLiveSeatsBtn" type="button">
+          <strong id="statTickets">—</strong><span>Checked in · Live seats</span>
+        </button>
+      </div>
+
+      <div class="category-pills" id="eventCategoryPills" role="group" aria-label="Event categories">
+        <button class="pill active" data-category="all" aria-pressed="true">All events</button>
+        <button class="pill" data-category="IDT &amp; Innovation">IDT &amp; Innovation</button>
+        <button class="pill" data-category="Technical">Technical</button>
+        <button class="pill" data-category="Cultural">Cultural</button>
+        <button class="pill" data-category="Social &amp; Literary">Social &amp; Literary</button>
+      </div>
+
+      <div class="section-toolbar board-toolbar">
+        <p class="muted" id="eventsResult" aria-live="polite">Loading events…</p>
         <div class="filter-controls">
           <select id="eventClubFilter" aria-label="Filter by club">
             <option value="all">All Clubs</option>
@@ -141,31 +109,28 @@
             <option value="Open">Open</option>
             <option value="Filling Fast">Filling Fast</option>
             <option value="Upcoming">Upcoming</option>
+            <option value="Full">Full</option>
+            <option value="Closed">Closed</option>
           </select>
+          <select id="eventSort" aria-label="Sort events"><option value="date">Soonest first</option><option value="available">Most seats available</option><option value="title">Name A–Z</option></select>
+          <button id="clearEventFilters" class="btn-link" type="button" hidden>Clear filters</button>
         </div>
       </div>
 
-      <div class="category-pills" id="eventCategoryPills" role="tablist" aria-label="Event categories">
-        <button class="pill active" data-category="all">All Events</button>
-        <button class="pill" data-category="IDT &amp; Innovation">IDT &amp; Innovation</button>
-        <button class="pill" data-category="Technical">Technical</button>
-        <button class="pill" data-category="Cultural">Cultural</button>
-        <button class="pill" data-category="Social &amp; Literary">Social &amp; Literary</button>
-      </div>
-
-      <div class="cards-grid" id="eventsGrid"></div>
+      <p class="visually-hidden" id="boardMessage" aria-live="polite"></p>
+      <div class="event-board" id="eventsGrid"></div>
     </section>
 
     <!-- TAB: CLUBS -->
     <section id="tab-clubs" class="tab-panel">
       <div class="section-header-row">
         <div>
-          <h2>Student Clubs &amp; Societies</h2>
+          <h2>Student clubs &amp; societies</h2>
           <p class="muted">Discover active campus communities, club heads, and joining procedures — or register a new club.</p>
         </div>
         <div class="section-header-actions">
           <input type="search" id="clubSearch" class="inline-search" placeholder="Search clubs or advisors..." />
-          <button class="btn btn-primary btn-sm" id="btnAddClubInline">+ Add New Club</button>
+          <button class="btn btn-primary btn-sm" id="btnAddClubInline" data-organizer hidden>+ Add New Club</button>
         </div>
       </div>
       <div class="cards-grid" id="clubsGrid"></div>
@@ -175,7 +140,7 @@
     <section id="tab-heads" class="tab-panel">
       <div class="section-header-row">
         <div>
-          <h2>Event Heads &amp; Club Coordinators</h2>
+          <h2>Event coordinators</h2>
           <p class="muted">Direct contacts for student leads managing campus events, venues, and approvals.</p>
         </div>
         <div class="section-header-actions">
@@ -189,7 +154,7 @@
     <section id="tab-procedures" class="tab-panel">
       <div class="section-header-row">
         <div>
-          <h2>Standard Operating Procedures (SOPs) &amp; IDT Workflow</h2>
+          <h2>Participation guides</h2>
           <p class="muted">Clear step-by-step guidelines for strict OTP registration, live seat tracking, hosting events, and QR verification.</p>
         </div>
       </div>
@@ -200,11 +165,11 @@
     <section id="tab-seats" class="tab-panel">
       <div class="section-header-row">
         <div>
-          <h2>Live Seat Statistics &amp; Registered Attendee Details</h2>
-          <p class="muted">Real-time breakdown of filled vs. available seats for every event, with verified student &amp; ticket details.</p>
+          <h2>Seat availability</h2>
+          <p class="muted">Confirmed bookings, open seats and venue check-ins across all events.</p>
         </div>
         <div class="section-header-actions">
-          <input type="search" id="seatsSearch" class="inline-search" placeholder="Search attendee, ID, mobile, or ticket..." />
+          <input type="search" id="seatsSearch" class="inline-search" placeholder="Search events or venues" />
           <select id="seatsEventFilter" style="width:auto;min-width:200px;" aria-label="Filter live seats by event">
             <option value="all">All Events</option>
           </select>
@@ -219,16 +184,17 @@
     <section id="tab-tickets" class="tab-panel">
       <div class="section-header-row">
         <div>
-          <h2>My Event Passes &amp; QR Tickets</h2>
-          <p class="muted">OTP-verified passes ready for scanning at campus event venues. Download PNG or test gate check-in.</p>
+          <h2>My event passes</h2>
+          <p class="muted">Your email-verified QR passes. Recover your passes on another device using your college email.</p>
         </div>
         <div class="section-header-actions">
-          <button class="btn btn-outline btn-sm" id="btnTicketsOpenScanner">Open Gate QR Verifier</button>
+          <button class="btn btn-outline btn-sm" id="btnRecoverTickets">Find my passes</button>
         </div>
       </div>
       <div class="tickets-list" id="ticketsList"></div>
     </section>
-  </main>
+    </main>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -236,10 +202,10 @@
       <div>
         <strong>EventEase</strong> — Innovation &amp; Design Thinking (IDT) Project
         <span class="footer-sep">•</span>
-        <span>College Event Management, Registered OTP &amp; Live Seat Telemetry Portal</span>
+        <span>Campus events, email verification and QR passes</span>
       </div>
       <div class="footer-actions">
-        <button class="btn-link" id="btnResetDemo">Reset Demo Data</button>
+        <span>Booking counts reflect confirmed reservations</span>
       </div>
     </div>
   </footer>
@@ -268,15 +234,11 @@
     </div>
   </div>
 
-  <!-- MODAL: REGISTERED CONTACTS DIRECTORY -->
-  <div class="modal-backdrop" id="modalDirectory" aria-hidden="true">
-    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="directoryModalTitle">
-      <button class="modal-close" data-close="modalDirectory" aria-label="Close modal">&times;</button>
-      <h2 id="directoryModalTitle" class="modal-title" style="margin-bottom:4px;">Registered Mobile &amp; College Email Directory</h2>
-      <p class="muted" style="margin-bottom:14px;">
-        OTPs are sent strictly to registered 10-digit mobile numbers and official college email IDs (Gmail/personal emails are blocked).
-      </p>
-      <div id="directoryBody"></div>
+  <div class="modal-backdrop" id="modalRoster" aria-hidden="true">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="rosterTitle">
+      <button class="modal-close" data-close="modalRoster" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="rosterTitle">Confirmed attendees</h2>
+      <div id="rosterBody"></div>
     </div>
   </div>
 
@@ -343,14 +305,14 @@
         <div class="form-group split-2">
           <div>
             <label for="evtCapacity">Seat Capacity *</label>
-            <input type="number" id="evtCapacity" min="5" max="2000" value="60" required />
+            <input type="number" id="evtCapacity" min="1" max="2000" value="60" required />
           </div>
           <div>
             <label for="evtStatus">Status *</label>
             <select id="evtStatus">
               <option value="Open">Open</option>
-              <option value="Filling Fast">Filling Fast</option>
               <option value="Upcoming">Upcoming</option>
+              <option value="Closed">Closed</option>
             </select>
           </div>
         </div>
@@ -374,10 +336,6 @@
           <label for="evtHeadDept">Branch &amp; Semester *</label>
           <input type="text" id="evtHeadDept" required placeholder="e.g., CSE • 6th Sem" />
         </div>
-        <div class="form-group">
-          <label for="evtHeadPhone">10-Digit Mobile Number *</label>
-          <input type="text" id="evtHeadPhone" required placeholder="e.g., 9845012345" />
-        </div>
         <div class="form-group span-2">
           <label for="evtHeadEmail">College Email *</label>
           <input type="email" id="evtHeadEmail" required placeholder="e.g., priya.cse@college.edu.in" />
@@ -385,7 +343,7 @@
 
         <div class="form-group span-2">
           <label for="evtProcedures">Participation Procedure (one step per line) *</label>
-          <textarea id="evtProcedures" rows="4" required placeholder="Register online with your Student ID and registered 10-digit mobile.&#10;Complete OTP verification (no Gmail IDs allowed).&#10;Download your generated QR E-Ticket for gate check-in."></textarea>
+          <textarea id="evtProcedures" rows="4" required placeholder="Register with your student ID and college email.&#10;Complete email verification.&#10;Download your generated QR E-Ticket for gate check-in."></textarea>
         </div>
 
         <div class="form-actions span-2">
@@ -424,7 +382,7 @@
         </div>
         <div class="form-group">
           <label for="clubMembers">Active Members</label>
-          <input type="number" id="clubMembers" min="5" max="2000" value="45" />
+          <input type="number" id="clubMembers" min="0" max="2000" value="45" />
         </div>
 
         <div class="form-group">
@@ -455,10 +413,6 @@
           <label for="clubHeadDept">Branch &amp; Semester *</label>
           <input type="text" id="clubHeadDept" required placeholder="e.g., ISE • 6th Sem" />
         </div>
-        <div class="form-group">
-          <label for="clubHeadPhone">10-Digit Mobile *</label>
-          <input type="text" id="clubHeadPhone" required placeholder="9845054321" />
-        </div>
         <div class="form-group span-2">
           <label for="clubHeadEmail">College Email *</label>
           <input type="email" id="clubHeadEmail" required placeholder="rahul.club@college.edu.in" />
@@ -483,7 +437,7 @@
       <button class="modal-close" data-close="modalScanner" aria-label="Close modal">&times;</button>
       <h2 id="scannerModalTitle" class="modal-title">Venue Gate QR Ticket Verifier</h2>
       <p class="muted" style="margin-bottom: 14px;">
-        Event Heads can verify student passes by entering a Ticket ID, pasting a scanned QR payload, or quick-selecting an issued pass below.
+        Enter a Ticket ID or paste a scanned QR payload to check in a student.
       </p>
       <div class="scanner-box">
         <div class="form-group">
@@ -499,52 +453,14 @@
     </div>
   </div>
 
-  <!-- MODAL: REAL SMS OTP SETUP (FIREBASE PHONE AUTH) -->
-  <div class="modal-backdrop" id="modalSmsSetup" aria-hidden="true">
-    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="smsSetupTitle">
-      <button class="modal-close" data-close="modalSmsSetup" aria-label="Close modal">&times;</button>
-      <h2 id="smsSetupTitle" class="modal-title" style="margin-bottom:4px;">Real Mobile SMS OTP Setup (Firebase)</h2>
-      <p class="muted" style="margin-bottom:14px;">
-        To send real SMS OTPs to 10-digit Indian mobile numbers (free, no backend server needed), connect your Google Firebase Phone Auth project once:
-      </p>
-
-      <div class="reg-helper-box" style="margin-bottom:14px;">
-        <ol style="margin:0;padding-left:18px;line-height:1.65;">
-          <li>Open <strong>console.firebase.google.com</strong> &rarr; click <strong>Create a project</strong> (free).</li>
-          <li>In the left menu: <strong>Build &rarr; Authentication &rarr; Get started &rarr; Sign-in method &rarr; Phone &rarr; Enable &rarr; Save</strong>.</li>
-          <li>Go to <strong>Project Overview &rarr; Add app &rarr; Web (&lt;/&gt;)</strong> &rarr; Register app &rarr; copy the <code>firebaseConfig</code> snippet and paste it below.</li>
-          <li>Run via <code>http://localhost:8090</code> (using <code>start-server.ps1</code>) or Netlify Drop (<code>https://</code>) &mdash; add that domain under <strong>Authentication &rarr; Settings &rarr; Authorized domains</strong>.</li>
-        </ol>
-      </div>
-
-      <form id="smsSetupForm" class="form-grid">
-        <div class="form-group span-2">
-          <label for="fbPasteSnippet">Quick Paste: Paste entire <code>firebaseConfig = { ... }</code> snippet here (auto-fills fields below)</label>
-          <textarea id="fbPasteSnippet" rows="3" placeholder='const firebaseConfig = { apiKey: "AIza...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
-        </div>
-        <div class="form-group">
-          <label for="fbApiKey">API Key *</label>
-          <input type="text" id="fbApiKey" required placeholder="AIzaSy..." />
-        </div>
-        <div class="form-group">
-          <label for="fbAuthDomain">Auth Domain *</label>
-          <input type="text" id="fbAuthDomain" required placeholder="your-app.firebaseapp.com" />
-        </div>
-        <div class="form-group">
-          <label for="fbProjectId">Project ID *</label>
-          <input type="text" id="fbProjectId" required placeholder="your-app-id" />
-        </div>
-        <div class="form-group">
-          <label for="fbAppId">App ID *</label>
-          <input type="text" id="fbAppId" required placeholder="1:123456:web:abcdef" />
-        </div>
-        <div class="form-actions span-2" style="justify-content:space-between;">
-          <button type="button" class="btn btn-danger btn-sm" id="btnClearSmsConfig">Clear Saved Config</button>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-outline" data-close="modalSmsSetup">Cancel</button>
-            <button type="submit" class="btn btn-primary">Save &amp; Enable Real SMS OTP</button>
-          </div>
-        </div>
+  <div class="modal-backdrop" id="modalOrganizer" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="organizerTitle">
+      <button class="modal-close" data-close="modalOrganizer" aria-label="Close">&times;</button>
+      <h2 id="organizerTitle" class="modal-title">Organizer access</h2>
+      <p class="muted">Enter the organizer key to manage events, clubs and gate check-ins.</p>
+      <form id="organizerForm" class="form-grid">
+        <div class="form-group span-2"><label for="organizerKey">Organizer key</label><input id="organizerKey" type="password" required autocomplete="current-password" /></div>
+        <div class="form-actions span-2"><button class="btn btn-primary" type="submit">Unlock organizer tools</button></div>
       </form>
     </div>
   </div>
@@ -552,11 +468,7 @@
   <!-- Toast Container -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script defer src="js/firebase-config.js"></script>
   <script defer src="js/qr.js"></script>
-  <script defer src="js/data.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>
